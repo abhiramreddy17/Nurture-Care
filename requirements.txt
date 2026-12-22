@@ -5,3 +5,5 @@ python-dotenv
 Werkzeug
 Flask-Mail
 pytest
+gunicorn
+tzdata
