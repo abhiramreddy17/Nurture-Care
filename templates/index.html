@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Book a doctor online{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>See a doctor who has time this week.</h1>
+    <p>Search verified doctors, pick an open slot and confirm your details. Your booking is confirmed instantly.</p>
+    <form class="search" id="search" role="search">
+      <div><label for="q">Doctor name or specialty</label><input id="q" name="q" placeholder="For example, Dr. Rao or skin"></div>
+      <div><label for="spec">Specialty</label><select id="spec"><option value="">All specialties</option></select></div>
+      <button class="btn gold" type="submit">Find doctors</button>
+    </form>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>How booking works</h2>
+    <ol class="steps">
+      <li><h3>Choose a doctor</h3><p class="muted">Every doctor listed has been verified by our team.</p></li>
+      <li><h3>Pick a free time</h3><p class="muted">Struck-through times are taken. What you see is what is open.</p></li>
+      <li><h3>Get confirmed</h3><p class="muted">Confirm your details and the slot is yours. Track the status in your dashboard.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section tint" id="news-section" hidden>
+  <div class="wrap"><h2>Announcements</h2><div class="grid" id="news"></div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/index.js') }}"></script>{% endblock %}

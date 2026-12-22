@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "Nurture Care API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run 'Get CSRF token' then 'Login'; Postman keeps the session cookie."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Get CSRF token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('csrf', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"patient\",\n  \"full_name\": \"Asha Patel\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"Secret123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register doctor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"doctor\",\n  \"full_name\": \"Dr New\",\n  \"email\": \"new@example.com\",\n  \"password\": \"Secret123\",\n  \"specialization_id\": 1,\n  \"license_number\": \"LIC-1\",\n  \"consultation_fee\": 500\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"patient\",\n  \"email\": \"patient@demo.nurturecare.local\",\n  \"password\": \"Demo12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('csrf', pm.response.json().csrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/me"
+      }
+    },
+    {
+      "name": "List doctors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/doctors?q=&specialization_id="
+      }
+    },
+    {
+      "name": "Doctor detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/doctors/1"
+      }
+    },
+    {
+      "name": "Doctor slots",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/doctors/1/slots?date=2026-12-21"
+      }
+    },
+    {
+      "name": "Create appointment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctor_id\": 1,\n  \"appointment_date\": \"2026-12-21\",\n  \"start_time\": \"10:00\",\n  \"reason\": \"Fever for two days\",\n  \"appointment_type\": \"offline\"\n}"
+        }
+      }
+    },
+    {
+      "name": "My appointments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/appointments"
+      }
+    },
+    {
+      "name": "Cancel appointment",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/appointments/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"booking_status\": \"cancelled\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointment_id\": 1,\n  \"rating\": 5,\n  \"comments\": \"Helpful\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Prescriptions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/prescriptions"
+      }
+    },
+    {
+      "name": "Notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/notifications"
+      }
+    },
+    {
+      "name": "[Doctor] Save availability",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/doctors/me/availability",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schedule\": [\n    {\n      \"day_of_week\": \"Monday\",\n      \"start_time\": \"10:00\",\n      \"end_time\": \"13:00\",\n      \"slot_duration_minutes\": 30\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "[Doctor] Write prescription",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/prescriptions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointment_id\": 1,\n  \"diagnosis\": \"Viral fever\",\n  \"medicines\": [\n    {\n      \"name\": \"Paracetamol\",\n      \"dosage\": \"500 mg\",\n      \"frequency\": \"Twice a day\",\n      \"duration\": \"3 days\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "[Admin] Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/admin/stats"
+      }
+    },
+    {
+      "name": "[Admin] Approve doctor",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/doctors/4",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"verification_status\": \"approved\"\n}"
+        }
+      }
+    },
+    {
+      "name": "[Admin] Report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/admin/reports?from=2026-12-01&to=2026-12-31"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{base}}/api/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}

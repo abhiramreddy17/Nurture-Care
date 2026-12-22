@@ -1,0 +1,7 @@
+Flask>=3.0
+Flask-CORS
+mysql-connector-python
+python-dotenv
+Werkzeug
+Flask-Mail
+pytest

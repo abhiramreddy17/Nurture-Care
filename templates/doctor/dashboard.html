@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Doctor dashboard{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <h1 style="font-size:2.2rem" id="hello">Doctor dashboard</h1>
+  <div class="msg err" id="verify-banner" hidden></div>
+  <div role="tablist" class="tabs">
+    <button role="tab" data-tab="upcoming">Upcoming</button>
+    <button role="tab" data-tab="past">Past</button>
+    <button role="tab" data-tab="availability">Availability</button>
+    <button role="tab" data-tab="notifications">Notifications</button>
+    <button role="tab" data-tab="profile">Profile</button>
+  </div>
+  <div data-panel="upcoming"></div><div data-panel="past"></div><div data-panel="availability"></div>
+  <div data-panel="notifications"></div><div data-panel="profile"></div>
+</div></section>
+<dialog id="rx"><form method="dialog" id="rx-form">
+  <h2>Write prescription</h2>
+  <div class="msg" id="rx-msg"></div>
+  <div class="field"><label for="diagnosis">Diagnosis</label><textarea id="diagnosis" style="min-height:60px"></textarea></div>
+  <div id="meds"></div>
+  <button class="btn alt sm" type="button" id="add-med">Add another medicine</button>
+  <div class="actions" style="margin-top:1rem"><button class="btn" type="submit">Save prescription</button><button class="btn alt" type="button" id="rx-cancel">Close</button></div>
+</form></dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>{% endblock %}

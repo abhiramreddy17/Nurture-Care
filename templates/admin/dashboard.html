@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <h1 style="font-size:2.2rem">Admin dashboard</h1>
+  <div role="tablist" class="tabs">
+    <button role="tab" data-tab="overview">Overview</button>
+    <button role="tab" data-tab="doctors">Doctors</button>
+    <button role="tab" data-tab="patients">Patients</button>
+    <button role="tab" data-tab="specializations">Specialties</button>
+    <button role="tab" data-tab="appointments">Appointments</button>
+    <button role="tab" data-tab="reports">Reports</button>
+    <button role="tab" data-tab="announcements">Announcements</button>
+  </div>
+  <div data-panel="overview"></div><div data-panel="doctors"></div><div data-panel="patients"></div>
+  <div data-panel="specializations"></div><div data-panel="appointments"></div>
+  <div data-panel="reports"></div><div data-panel="announcements"></div>
+</div></section>
+<dialog id="add-doctor"><form method="dialog" id="add-doctor-form">
+  <h2>Add doctor</h2><div class="msg" id="ad-msg"></div>
+  <div class="row"><div class="field"><label for="ad-name">Full name</label><input id="ad-name"></div><div class="field"><label for="ad-email">Email</label><input id="ad-email" type="email"></div></div>
+  <div class="row"><div class="field"><label for="ad-pw">Temporary password</label><input id="ad-pw" type="password"></div><div class="field"><label for="ad-spec">Specialty</label><select id="ad-spec"></select></div></div>
+  <div class="row"><div class="field"><label for="ad-lic">Registration number</label><input id="ad-lic"></div><div class="field"><label for="ad-fee">Fee (₹)</label><input id="ad-fee" type="number" min="0" value="500"></div></div>
+  <div class="actions"><button class="btn" type="submit">Add doctor</button><button class="btn alt" type="button" id="ad-cancel">Close</button></div>
+</form></dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

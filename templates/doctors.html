@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Find doctors{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <h1 style="font-size:2.4rem">Find a doctor</h1>
+  <form class="card row" id="filters" style="margin-bottom:1.5rem;align-items:end">
+    <div><label for="q">Name or specialty</label><input id="q" type="search"></div>
+    <div><label for="spec">Specialty</label><select id="spec"><option value="">All specialties</option></select></div>
+  </form>
+  <p class="muted small" id="count" aria-live="polite"></p>
+  <div class="grid" id="list"></div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/doctors.js') }}"></script>{% endblock %}

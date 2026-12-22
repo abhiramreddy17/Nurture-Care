@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap"><div class="card narrow" style="margin-top:0">
+  <h1 style="font-size:2rem">Log in</h1>
+  <form id="form" novalidate>
+    <div class="seg" role="radiogroup" aria-label="Account type">
+      <label><input type="radio" name="role" value="patient" checked><span>Patient</span></label>
+      <label><input type="radio" name="role" value="doctor"><span>Doctor</span></label>
+      <label><input type="radio" name="role" value="admin"><span>Admin</span></label>
+    </div>
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" style="width:100%" type="submit">Log in</button>
+  </form>
+  <p class="small muted" style="margin-top:1rem">New here? <a href="/register">Create an account</a></p>
+</div></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/login.js') }}"></script>{% endblock %}

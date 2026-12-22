@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Doctor profile{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap" id="root" data-doctor="{{ doctor_id }}"><p class="muted">Loading…</p></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/doctor_detail.js') }}"></script>{% endblock %}

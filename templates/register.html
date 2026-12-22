@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap"><div class="card narrow" style="max-width:620px;margin-top:0">
+  <h1 style="font-size:2rem">Create your account</h1>
+  <form id="form" novalidate>
+    <div class="seg" role="radiogroup" aria-label="I am a">
+      <label><input type="radio" name="role" value="patient" checked><span>I'm a patient</span></label>
+      <label><input type="radio" name="role" value="doctor"><span>I'm a doctor</span></label>
+    </div>
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="row">
+      <div class="field"><label for="full_name">Full name</label><input id="full_name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" required><div class="hint">At least 8 characters, with a letter and a number.</div></div>
+    </div>
+    <div id="doctor-fields" hidden>
+      <div class="row">
+        <div class="field"><label for="specialization_id">Specialty</label><select id="specialization_id"></select></div>
+        <div class="field"><label for="qualification">Qualification</label><input id="qualification" placeholder="MBBS, MD"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="license_number">Medical registration number</label><input id="license_number"><div class="hint">An admin verifies this before you appear in search.</div></div>
+        <div class="field"><label for="experience_years">Years of experience</label><input id="experience_years" type="number" min="0" value="0"></div>
+        <div class="field"><label for="consultation_fee">Consultation fee (₹)</label><input id="consultation_fee" type="number" min="0" step="1" value="500"></div>
+      </div>
+      <div class="field"><label for="clinic_address">Clinic address</label><textarea id="clinic_address" style="min-height:60px"></textarea></div>
+    </div>
+    <button class="btn" style="width:100%" type="submit">Create account</button>
+  </form>
+  <p class="small muted" style="margin-top:1rem">Already registered? <a href="/login">Log in</a></p>
+</div></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/register.js') }}"></script>{% endblock %}

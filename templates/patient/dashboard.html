@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+    <h1 style="font-size:2.2rem;margin:0" id="hello">My dashboard</h1>
+    <a class="btn gold" href="/doctors">Book an appointment</a>
+  </div>
+  <div role="tablist" class="tabs">
+    <button role="tab" data-tab="appointments">Appointments</button>
+    <button role="tab" data-tab="prescriptions">Prescriptions</button>
+    <button role="tab" data-tab="notifications">Notifications <span id="unread"></span></button>
+    <button role="tab" data-tab="profile">Profile</button>
+  </div>
+  <div data-panel="appointments"></div>
+  <div data-panel="prescriptions"></div>
+  <div data-panel="notifications"></div>
+  <div data-panel="profile"></div>
+</div></section>
+<dialog id="review"><form method="dialog" id="review-form">
+  <h2>Rate your visit</h2>
+  <div class="msg" id="review-msg"></div>
+  <div class="field"><label for="rating">Rating</label><select id="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Bad</option></select></div>
+  <div class="field"><label for="comments">Comments (optional)</label><textarea id="comments"></textarea></div>
+  <div class="actions"><button class="btn" type="submit">Send feedback</button><button class="btn alt" type="button" id="review-cancel">Close</button></div>
+</form></dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/patient.js') }}"></script>{% endblock %}
